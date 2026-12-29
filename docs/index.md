@@ -78,7 +78,7 @@ by the features or contrasts they describe — `gene_id`, `event_id`,
 
 | Tutorial | What it runs |
 |---|---|
-| [PBMC isoform usage](tutorials/pbmc_tutorial.ipynb) | the gene/transcript analyses on a 10x 5′ human PBMC deposit: QC, DTU, isoform diversity and variability, switching, 3′ UTR, co-expression, RBP association, productivity |
+| [PBMC isoform usage](tutorials/pbmc_tutorial.ipynb) | the gene/transcript analyses on a 10x 5′ human PBMC deposit: QC, the standard scverse embedding path (HVG → scale → PCA → UMAP → Leiden) and markers, DTU, isoform diversity and variability, switching, 3′ UTR, co-expression, RBP association, productivity |
 | [Stereo-seq spatial analysis](tutorials/stereo_spatial_tutorial.ipynb) | two Stereo-seq coronal sections at 500 nm: cell-type isoform usage, Moran's I spatial isoform tests, composition control, section concordance |
 | [Visium splicing](tutorials/visium_splicing_tutorial.ipynb) | the junction and event layer on two SiT Visium sections: ψ, differential splicing, splicing clusters, coordination, joint embedding and WNN, differential coordination |
 | [Building a container from raw files](tutorials/build_h5lr_tutorial.ipynb) | three 10x MEX triplets + spot table + GENCODE GTF → a `LongData`, checked count-for-count against the shipped deposit |

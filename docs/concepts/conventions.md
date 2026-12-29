@@ -19,6 +19,37 @@ scverse convention, so column 0 is x (Visium `pxl_col_in_fullres`, Slide-seq
 container and every modality; `sclr.pp.mirror_obsm` copies an existing one onto
 the other modalities.
 
+## QC columns
+
+`pp.compute_qc` writes modality-qualified columns onto `mod["gene"].obs`,
+because a `LongData` measures several modalities on the same cells and a bare
+`total_counts` would be ambiguous. The gene-modality columns are the same
+quantities the scanpy and Seurat tutorials call:
+
+| scLR | scanpy | Seurat |
+|---|---|---|
+| `n_genes` | `n_genes_by_counts` | `nFeature_RNA` |
+| `total_counts_gene` | `total_counts` | `nCount_RNA` |
+| `pct_mito` | `pct_counts_mt` | `percent.mt` |
+| `n_transcripts`, `total_counts_transcript` | — (transcript modality) | — |
+| `n_junctions`, `total_counts_junction` | — (junction modality) | — |
+
+`compute_qc` always recomputes from the matrices in the container; deposited
+upstream QC columns (`nCount_RNA`, `nFeature_RNA`, …) may have been computed
+on a different feature set and are not kept in sync.
+
+## scanpy and Seurat interoperability
+
+Every modality in `ld.mod` is an `AnnData` with the same cells in the same
+order, so the standard scverse workflow runs on it directly: QC and filtering
+(`pp.compute_qc`, `pp.filter_*`), normalization (`pp.normalize_total`,
+`pp.log1p`), `sc.pp.highly_variable_genes`, `sc.pp.scale`, `sc.pp.pca`,
+`sc.pp.neighbors`, `sc.tl.umap`, `sc.tl.leiden` and `sc.pl.*`. scLR wraps the
+container-level tools (`tl.markers` calls `sc.tl.rank_genes_groups` and stores
+its record arrays, so `sc.get.rank_genes_groups_df` reads the result) and adds
+the isoform, junction and spatial layers; it defines no second AnnData type.
+Embeddings written by scanpy live in `mod[...].obsm` like any other AnnData.
+
 ## Identifiers
 
 - **Ensembl ids are the join key** between the matrices and the catalog
